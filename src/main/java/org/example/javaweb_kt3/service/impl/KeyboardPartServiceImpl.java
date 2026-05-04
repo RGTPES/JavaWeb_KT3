@@ -10,37 +10,44 @@ import org.springframework.stereotype.Service;
 
 @Service
 @RequiredArgsConstructor
-public class KeyboardPartSereviceImpl implements IKeyboardPartService {
-    private final KeyboardPartRepository repository;
+public class KeyboardPartServiceImpl implements IKeyboardPartService {
+
+    private final KeyboardPartRepository keyboardPartRepository;
 
     @Override
     public Page<KeyboardPart> getAll(Pageable pageable, String keyword, Long categoryId) {
         boolean hasKeyword = keyword != null && !keyword.trim().isEmpty();
         boolean hasCategory = categoryId != null;
-        if(hasKeyword && hasCategory){
-            return repository.findByPartnameContainingIgnoreCaseAndCategoryId(keyword,categoryId,pageable);
+
+        if (hasKeyword && hasCategory) {
+            return keyboardPartRepository.findByPartNameContainingIgnoreCaseAndCategoryId(
+                    keyword.trim(), categoryId, pageable
+            );
         }
-        if(hasKeyword){
-            return repository.findByPartNameContainingIgnoreCase(keyword,pageable);
+
+        if (hasKeyword) {
+            return keyboardPartRepository.findByPartNameContainingIgnoreCase(keyword.trim(), pageable);
         }
-        if(hasCategory){
-            return repository.findByCategoryId(categoryId,pageable);
+
+        if (hasCategory) {
+            return keyboardPartRepository.findByCategoryId(categoryId, pageable);
         }
-        return repository.findAll(pageable);
+
+        return keyboardPartRepository.findAll(pageable);
     }
 
     @Override
     public KeyboardPart save(KeyboardPart part) {
-        return  repository.save(part);
+        return keyboardPartRepository.save(part);
     }
 
     @Override
     public KeyboardPart findById(Long id) {
-        return repository.findById(id).orElse(null);
+        return keyboardPartRepository.findById(id).orElse(null);
     }
 
     @Override
     public void delete(Long id) {
-     repository.deleteById(id);
+        keyboardPartRepository.deleteById(id);
     }
 }

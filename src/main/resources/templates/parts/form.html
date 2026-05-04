@@ -11,7 +11,63 @@
           integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
 </head>
 <body>
+<h2 th:text="${part.id == null ? 'Them linh kien' : 'Sua linh kien'}"></h2>
 
+<form th:action="@{/parts/save}" th:object="${part}" method="post">
+
+    <input type="hidden" th:field="*{id}">
+
+    <div>
+        <label>Part name</label>
+        <input type="text" th:field="*{partName}">
+        <p th:errors="*{partName}" style="color:red"></p>
+    </div>
+
+    <div>
+        <label>Manufacturer</label>
+        <input type="text" th:field="*{manufacturer}">
+        <p th:errors="*{manufacturer}" style="color:red"></p>
+    </div>
+
+    <div>
+        <label>Price</label>
+        <input type="number" th:field="*{price}">
+        <p th:errors="*{price}" style="color:red"></p>
+    </div>
+
+    <div>
+        <label>Release date</label>
+        <input type="date" th:field="*{releaseDate}">
+        <p th:errors="*{releaseDate}" style="color:red"></p>
+    </div>
+
+    <div>
+        <label>Image</label>
+        <input type="text" th:field="*{partImage}">
+    </div>
+
+    <div>
+        <label>In stock</label>
+        <input type="checkbox" th:field="*{inStock}">
+    </div>
+
+    <div>
+        <label>Category</label>
+        <select th:field="*{category}">
+            <option value="">-- Chon danh muc --</option>
+            <option th:each="c : ${categories}"
+                    th:value="${c.id}"
+                    th:text="${c.name}">
+            </option>
+        </select>
+        <p th:errors="*{category}" style="color:red"></p>
+    </div>
+
+    <br>
+
+    <button type="submit">Save</button>
+    <a th:href="@{/parts}">Back</a>
+</form>
 
 
 

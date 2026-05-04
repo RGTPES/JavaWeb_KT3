@@ -12,6 +12,25 @@
 </head>
 <body>
 
+<h2 th:text="${category.id == null ? 'Them loai linh kien' : 'Sua loai linh kien'}"></h2>
+
+<form th:action="@{/categories/save}" th:object="${category}" method="post">
+    <input type="hidden" th:field="*{id}">
+
+    <div>
+        <label>Name</label>
+        <input type="text" th:field="*{name}">
+        <p th:errors="*{name}" style="color:red"></p>
+    </div>
+
+    <div>
+        <label>Description</label>
+        <input type="text" th:field="*{description}">
+    </div>
+
+    <button type="submit">Save</button>
+    <a th:href="@{/categories}">Back</a>
+</form>
 
 <!-- Optional JavaScript -->
 <!-- jQuery first, then Popper.js, then Bootstrap JS -->
